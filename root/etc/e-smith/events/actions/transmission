@@ -1,0 +1,4 @@
+#!/usr/bin/perl
+system('chown root:www /usr/bin/unixgroup');
+system('chmod 750 /usr/bin/unixgroup');
+system('chown -R transmission:transmission /var/lib/transmission/');

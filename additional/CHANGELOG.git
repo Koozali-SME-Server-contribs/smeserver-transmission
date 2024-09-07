@@ -1,0 +1,81 @@
+commit 7d4a12cfb02e5a617e0214954fb04ff63405a5e9
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Sat Dec 27 00:28:56 2014 +0100
+
+    * Fri Dec 27 2014 Stephane de Labrusse  <stephdl@de-labrusse.fr> 0.0.3-1
+    - corrected array issues in templated configuration files [SME: 8749]
+    - corrected the path of unixgroup to /usr/bin/unixgroup
+
+commit 0bb8bbd345807e9af85915cfc1562ff44e51ee64
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Sat Dec 27 00:18:13 2014 +0100
+
+    * Fri Dec 27 2014 Stephane de Labrusse  <stephdl@de-labrusse.fr> 0.0.3-1
+    - corrected array issues in templated configuration files [SME: 8749]
+
+commit 7b113c165aa66ae81002406a334b61dc143f6588
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 22:44:30 2014 +0200
+
+    modified 61transmission-reverse-proxy for perl compatibility
+
+commit c1942068feb4a8dc5b48939567f9b49725275f2d
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 22:13:25 2014 +0200
+
+    removed unixgroup since it is incoporated in sme9 and use only authenticator in /usr/bin/pwauth or unixgroup for both architecture
+
+commit b6c7773caada46993372fa736ee8762725cabc65
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 21:48:19 2014 +0200
+
+    modified path of pwauth
+
+commit 240826588c1dab3bc00765b9c3163df477dfb725
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 21:36:18 2014 +0200
+
+    modified path of pwauth
+
+commit 239edac8879216d0118612be46d9d0687e8edd75
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 21:04:47 2014 +0200
+
+    added $OUT .= "    AuthBasicProvider external\n"; to the web_download_folder
+
+commit 11e14246d2f927787cadd0caf46b551cb1f529fe
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 20:54:36 2014 +0200
+
+    $OUT .= "    AuthBasicProvider external\n";
+
+commit 2da0816b8918cebb15b88a991c0e31f76a82ad82
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Mon May 12 20:22:11 2014 +0200
+
+    * Mon May 12 2014 Stéphane de Labrusse  <stephdl@de-labrusse.fr> 0.0.2-1
+    - removed the post-upgrade from template2expand
+
+commit 38ada91ebccd57885759735ad9d0de0b515a61cb
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Sat Mar 29 20:39:31 2014 +0100
+
+    added .gitignore to empty folders
+
+commit 049d3a82afcbe62ce7bff19cb925eac612de4afc
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Sat Mar 29 18:04:27 2014 +0100
+
+     removed patch in spec file to be compatible with git
+
+commit fcd5fdf73222c728769eaac529978e1039931f1a
+Author: Stephane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Fri Mar 28 20:56:30 2014 +0100
+
+    initial release
+
+commit cb9106387b70b4a5193aa045064c69d92b9e43b5
+Author: Stéphane de Labrusse <stephdl@de-labrusse.fr>
+Date:   Fri Mar 28 07:42:22 2014 -0700
+
+    Initial commit
