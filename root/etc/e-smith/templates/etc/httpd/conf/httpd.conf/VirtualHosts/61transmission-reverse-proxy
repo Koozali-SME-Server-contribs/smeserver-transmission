@@ -32,32 +32,38 @@ my @transmission_group = split(",", ($transmission{'Transgroup'} || "") );
 			$OUT .= "    ProxyPass \/$transmission{'Name'} http:\/\/127.0.0.1:9091\/$transmission{'Name'}\n";
 			$OUT .= "    ProxyPassReverse \/$transmission{'Name'} http:\/\/127.0.0.1:9091\/$transmission{'Name'}\n";
 			$OUT .= "#########\n";
-			$OUT .= "\<Location \/$transmission{'Name'}\>\n";
-			$OUT .= "    order deny,allow\n";
-			$OUT .= "    deny from all\n";
+			$OUT .= "<Location \/$transmission{'Name'}\>\n";
 			$OUT .= "    SSLRequireSSL\n";
+      $OUT .= "    AuthName \"$transmission{'Name'}\"\n";
+      $OUT .= "    GroupExternal unixgroup\n"; 
+      $OUT .= "    TKTAuthLoginURL /server-common/cgi-bin/login\n";
+      $OUT .= "    TKTAuthUnauthURL /server-common/cgi-bin/logout\n";
+      $OUT .= "    TKTAuthIgnoreIP on\n";
+      my $ManagerTimeout = ${'httpd-admin'}{ManagerTimeout} || "30m";
+      $OUT .= "    TKTAuthTimeout $ManagerTimeout\n";
+      my $Cookie = ${'httpd-admin'}{Cookie} || "disabled";
+      $OUT .= "    TKTAuthCookieExpires $ManagerTimeout\n" if "$Cookie" eq "enabled";
+      my $ManagerTimeoutReset = ${'httpd-admin'}{ManagerTimeoutReset} || "0.66";
+      $OUT .= "    TKTAuthTimeoutRefresh $ManagerTimeoutReset\n";
+      $OUT .= "    <RequireAll>\n";
 
 		if ($transmission{'PublicAccess'} eq 'local')
 			{       
-		      	$OUT .= "    allow from $localAccess\n";
+		      	$OUT .= "    require ip $localAccess\n";
 			} 
 
 		if ($transmission{'PublicAccess'} eq 'global')
 			{
-		      	$OUT .= "    allow from all\n";
+		      	$OUT .= "    require all granted\n";
 			}
 
 		if (($transmission{'PublicAccess'} ne 'global') && ($transmission{'PublicAccess'} ne 'local'))
 			{
-		      	$OUT .= "    allow from none\n";
+		      	$OUT .= "    require none\n";
 			}
 
-			$OUT .= "    AuthName \"$transmission{'Name'}\"\n";   
-                        $OUT .= "    AuthBasicProvider external\n";
-			$OUT .= "    AuthType Basic\n";
-			$OUT .= "    AuthExternal pwauth\n";
 			$OUT .= "    GroupExternal unixgroup\n";
-			$OUT .= "    AuthzUserAuthoritative off\n";
+      $OUT .= "      <RequireAny>\n";
 			$OUT .= "    require user admin ";
                         foreach my $transmission_user (@transmission_user) 
                         {
@@ -70,7 +76,9 @@ my @transmission_group = split(",", ($transmission{'Transgroup'} || "") );
                            $OUT .= " $transmission_group";
                         }
                         $OUT .="\n";
-			$OUT .= "\<\/Location\>\n";
+      $OUT .= "      </RequireAny>\n";
+      $OUT .= "    </RequireAll>\n";
+			$OUT .= "<\/Location\>\n";
 			$OUT .= "#########\n";
 		}
 	}

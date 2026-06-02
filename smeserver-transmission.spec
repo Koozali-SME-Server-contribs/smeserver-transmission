@@ -1,6 +1,6 @@
 %define name smeserver-transmission
 %define version 0.0.3
-%define release 3
+%define release 4
 Summary: transmission is a helpdesk system to download the SME Server iso
 Name: %{name}
 Version: %{version}
@@ -12,14 +12,21 @@ Source: smeserver-transmission-%{version}.tar.xz
 BuildArchitectures: noarch
 BuildRoot: /var/tmp/%{name}-%{version}-buildroot
 BuildRequires: smeserver-devtools
-Requires: smeserver-release >= 8.0
-Requires: transmission >= 2.70
+Requires: smeserver-release >= 11
+Requires: transmission 
+Requires: transmission-daemon >= 3.00
 AutoReqProv: no
-#Patch0: smeserver-transmission-0.0.1_set_admin_user_and_64_version.patch
+
 %description
 transmission is an application adapted as a contrib for SMEserver, to help the  seeding of the SME Server CDROM ISO. 
 
 %changelog
+* Mon Jun 01 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.0.3-4.sme
+- add smeserver-transmission-update
+- add backup support [SME: 12026]
+- fixups for SME11 and EPEL package
+- add SM2 panel
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.0.3-3.sme
 - Fix e-smith references in smeserver-transmission [SME: 12732]
 
@@ -64,6 +71,7 @@ rm -rf $RPM_BUILD_ROOT
 (cd root ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
+    --ignoredir /var/lib/transmission \
      > %{name}-%{version}-filelist
 
 %clean

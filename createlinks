@@ -23,9 +23,18 @@ foreach my $event (qw(conf-transmission transmission-update))
 	safe_symlink("../actions/transmission", "root/etc/e-smith/events/$event/20transmission");
       }
 	safe_symlink("../actions/transmission", "root/etc/e-smith/events/bootstrap-console-save/20transmission");
+my $event="smeserver-transmission-update";
+ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/transmission-daemon");
+ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
+ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smb");
+ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/iptables");
+ safe_symlink("../actions/transmission", "root/etc/e-smith/events/$event/20transmission");
+ templates2events( "/var/lib/transmission/settings.json" , $event);
+ templates2events( "/etc/samba/smb.conf" , $event);
+ templates2events("/etc/httpd/conf/httpd.conf", $event);
 
-# links for rc.d from init.d
-	service_link_enhanced("transmission-daemon", "S85", "7");
-	service_link_enhanced("transmission-daemon", "K45", "6");
-	service_link_enhanced("transmission-daemon", "K45", "0");
-	service_link_enhanced("transmission-daemon", "K45", "1");
+
+use esmith::Build::Backup qw(:all);
+backup_includes("smeserver-transmission", qw(
+/var/lib/transmission/Downloads
+));
