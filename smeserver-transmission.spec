@@ -1,6 +1,6 @@
 %define name smeserver-transmission
 %define version 0.0.3
-%define release 4
+%define release 5
 Summary: transmission is a helpdesk system to download the SME Server iso
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ AutoReqProv: no
 transmission is an application adapted as a contrib for SMEserver, to help the  seeding of the SME Server CDROM ISO. 
 
 %changelog
+* Wed Jun 03 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.0.3-5.sme
+- add $externalSSLAccess
+
 * Mon Jun 01 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.0.3-4.sme
 - add smeserver-transmission-update
 - add backup support [SME: 12026]

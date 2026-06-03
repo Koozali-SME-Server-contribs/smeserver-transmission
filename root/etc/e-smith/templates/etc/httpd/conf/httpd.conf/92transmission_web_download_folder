@@ -29,7 +29,7 @@ my @transmission_web_group = split(",", ($transmission{'Webgroup'} || "") );
       $OUT .= "    <RequireAll>\n";
 		if ($transmission{'Webdlaccess'} eq 'local')
 			{       
-		      	$OUT .= "      require ip $localAccess\n";
+		      	$OUT .= "      require ip $localAccess $externalSSLAccess\n";
 			} 
 
 		if ($transmission{'Webdlaccess'} eq 'global')

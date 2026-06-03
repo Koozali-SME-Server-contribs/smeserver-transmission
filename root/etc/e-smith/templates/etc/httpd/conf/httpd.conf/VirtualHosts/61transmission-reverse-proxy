@@ -49,7 +49,7 @@ my @transmission_group = split(",", ($transmission{'Transgroup'} || "") );
 
 		if ($transmission{'PublicAccess'} eq 'local')
 			{       
-		      	$OUT .= "    require ip $localAccess\n";
+		      	$OUT .= "    require ip $localAccess $externalSSLAccess\n";
 			} 
 
 		if ($transmission{'PublicAccess'} eq 'global')
